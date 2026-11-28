@@ -12,12 +12,12 @@ import net.millida.launcher.core.i18n.tr
 @Composable
 fun MillidaModOfferDialog(onInstall: () -> Unit, onDecline: () -> Unit, onCancel: () -> Unit) {
     MDialog(
-        title = tr("Поставить мод Millida?"),
+        title = tr("Установить CRAFT MOD?"),
         onDismiss = onCancel,
         wide = true,
         body = {
             Text(
-                tr("С ним в игре работают голосовой чат, косметика — нимбы, крылья, питомцы — и эмоции. Без мода — только скин и плащ."),
+                tr("CRAFT MOD добавляет голосовой чат, косметику — нимбы, крылья, питомцев — и эмоции. Без мода доступны только скин и плащ."),
                 style = MillidaType.body,
                 color = millida.fgMuted,
             )
