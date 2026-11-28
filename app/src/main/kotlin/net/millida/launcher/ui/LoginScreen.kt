@@ -48,9 +48,8 @@ import net.millida.launcher.ui.settings.LanguagePicker
 private const val MANUAL_LOGIN_PAGE = "millida.net/auth/launcher"
 
 /**
- * The desktop's Login screen: the Millida sign-in comes before the lobby, with its code
- * in place, and «Играть гостем» only for someone who signed in before. The game
- * account is picked right after, on the first-run step.
+ * CRAFTLAUNCH welcome screen. Guest play is the primary route; Millida sign-in remains
+ * optional for online services. The game account is picked on the first-run step.
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -98,17 +97,30 @@ fun LoginScreen(state: UiState, model: LauncherViewModel, onLeave: () -> Unit) {
         ) {
             LanguagePicker()
             Spacer(Modifier.height(14.dp))
-            BrandLockup(signSize = 34.dp, color = colors.fg)
-            Spacer(Modifier.height(14.dp))
             Text(
-                tr("Вход в Millida"),
+                "CRAFTLAUNCH",
                 style = MillidaType.screenTitle.copy(fontSize = 24.sp, fontWeight = FontWeight.Black, letterSpacing = (-0.02).em),
                 color = colors.fg,
             )
             Spacer(Modifier.height(8.dp))
-            Text(tr("Нет аккаунта — создастся при входе"), style = MillidaType.body.copy(fontSize = 14.sp), color = colors.fgMuted)
+            Text(
+                tr("Играй офлайн без аккаунта Millida или войди для онлайн-функций"),
+                style = MillidaType.body.copy(fontSize = 14.sp),
+                color = colors.fgMuted,
+            )
             Spacer(Modifier.height(20.dp))
-            MButton(
+            if (state.guestAllowed) {
+                MButton(
+                    tr("Играть гостем"),
+                    onClick = model::playAsGuest,
+                    modifier = Modifier.fillMaxWidth(),
+                    variant = MButtonVariant.Primary,
+                    size = MButtonSize.Large,
+                    enabled = !busy,
+                )
+                Spacer(Modifier.height(10.dp))
+            }
+            MSecondaryButton(
                 when {
                     busy -> tr("Ждём подтверждения…")
                     waitSeconds > 0 -> tr("Повтор через {seconds} с", waitSeconds)
@@ -116,10 +128,8 @@ fun LoginScreen(state: UiState, model: LauncherViewModel, onLeave: () -> Unit) {
                 },
                 onClick = { model.loginMillida(inline = true) },
                 modifier = Modifier.fillMaxWidth(),
-                variant = MButtonVariant.Primary,
                 size = MButtonSize.Large,
                 enabled = !busy && waitSeconds == 0L,
-                icon = MIcons.shield,
             )
             if (prompt != null) {
                 Spacer(Modifier.height(14.dp))
@@ -155,15 +165,6 @@ fun LoginScreen(state: UiState, model: LauncherViewModel, onLeave: () -> Unit) {
                     tr("Не открылось — {url}", MANUAL_LOGIN_PAGE),
                     modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
                     textAlign = TextAlign.Center,
-                )
-            }
-            if (state.guestAllowed) {
-                Spacer(Modifier.height(12.dp))
-                MSecondaryButton(
-                    tr("Играть гостем"),
-                    onClick = model::playAsGuest,
-                    modifier = Modifier.fillMaxWidth(),
-                    enabled = !busy,
                 )
             }
             Spacer(Modifier.height(16.dp))
