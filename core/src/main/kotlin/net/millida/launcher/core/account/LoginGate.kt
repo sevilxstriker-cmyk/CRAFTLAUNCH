@@ -19,8 +19,8 @@ object LoginGate {
         else -> Start.LOBBY
     }
 
-    /** Guest play is a shortcut for someone who signed in before, never a way around the account. */
-    fun guestAllowed(millidaEver: Boolean): Boolean = millidaEver
+    /** Guest play is available from the first launch; Millida sign-in remains optional. */
+    fun guestAllowed(millidaEver: Boolean): Boolean = true
 
     /** With the last account gone there is nothing left to play with (AccountMenu). */
     fun afterRemoval(remaining: List<Account>): Boolean = remaining.isEmpty()

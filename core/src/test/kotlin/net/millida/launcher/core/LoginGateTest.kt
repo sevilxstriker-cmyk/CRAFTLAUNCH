@@ -44,9 +44,9 @@ class LoginGateTest {
     }
 
     @Test
-    fun `играть гостем можно только тому, кто входил в Millida`() {
-        assertEquals("новичок обязан войти в Millida: гость — не обход аккаунта", false, LoginGate.guestAllowed(millidaEver = false))
-        assertEquals("вернувшийся игрок может зайти гостем, как на ПК", true, LoginGate.guestAllowed(millidaEver = true))
+    fun `играть гостем можно и при первом запуске`() {
+        assertEquals("новичок может начать без аккаунта Millida", true, LoginGate.guestAllowed(millidaEver = false))
+        assertEquals("вернувшийся игрок тоже может зайти гостем", true, LoginGate.guestAllowed(millidaEver = true))
     }
 
     @Test
