@@ -36,7 +36,7 @@ object AppLanguage {
         // there means the player reset it to the phone language in the system settings.
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && stored.isNotEmpty()) prefs.language = ""
         else if (Locales.isAvailable(stored)) return stored
-        return Locales.available(Locales.fromSystem(systemTags()))
+        return Locales.FALLBACK
     }
 
     fun sync(context: Context) {
