@@ -65,6 +65,15 @@ private val MODE_FRAME = PixelFrame(
     bottomWidth = 5.dp,
 )
 
+private fun modeFrame(accent: Color): PixelFrame = PixelFrame(
+    outline = accent.copy(alpha = 0.72f),
+    outlineWidth = 2.dp,
+    top = MillidaPixel.modeTop,
+    topWidth = 3.dp,
+    bottom = MillidaPixel.modeBottom,
+    bottomWidth = 5.dp,
+)
+
 @Composable
 internal fun BuildHero(
     profile: Profile,
@@ -116,7 +125,7 @@ internal fun ModePlate(
     val titleShadow = with(LocalDensity.current) { Shadow(MillidaPixel.textShadow, Offset(0f, 2.dp.toPx()), 0f) }
     Row(
         modifier
-            .pixelSurface(kind.plate, MillidaCut.plate, MODE_FRAME)
+            .pixelSurface(kind.plate, MillidaCut.plate, modeFrame(millida.accent))
             .padding(start = 8.dp, end = 10.dp, top = 8.dp, bottom = 11.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
