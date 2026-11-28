@@ -1,36 +1,3 @@
-<p align="center">
-  <img src=".github/readme/banner-en.png" alt="Millida Launcher for Android: Minecraft Java on your phone with mods, skins and friends">
-</p>
-
-<p align="center">
-  <a href="https://millida.net/launcher/dl/android"><img src=".github/readme/download-android-en.png" width="32%" alt="Download for Android"></a>
-</p>
-
-<p align="center">
-  <a href="https://millida.net/launcher"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Flauncher-storage.millida.net%2Fmobile%2Flatest.json&query=%24.version&label=version&color=9B6BFF" alt="Latest version"></a>
-  <img src="https://img.shields.io/badge/Android-8%2B%2C%20arm64-3DDC84" alt="Android 8 or newer, arm64">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0-555" alt="License GPL-3.0"></a>
-</p>
-
-<p align="center">
-  <img src=".github/readme/trust-sha-en.png" width="49%" alt="Verified updates: the APK installs only if its SHA-256 matches">
-  <img src=".github/readme/trust-account-en.png" width="49%" alt="Your account is safe: you enter your password only on the Microsoft site">
-  <img src=".github/readme/trust-signed-en.png" width="49%" alt="One signing key: Android rejects an update signed by anyone else">
-  <a href="https://github.com/millida/launcher-mobile/commits/main"><img src=".github/readme/trust-open-en.png" width="49%" alt="Open source: you can check any line right here"></a>
-</p>
-
-| Lobby | Instances and servers | Catalog |
-| :---: | :---: | :---: |
-| <img src="screenshots/lobby.png" alt="Lobby: your character and the instance of the day"> | <img src="screenshots/builds.png" alt="My instances, shop, skin and servers"> | <img src="screenshots/catalog.png" alt="Modrinth and CurseForge mods"> |
-| **New instance** | **Character** | **More** |
-| <img src="screenshots/new-build.png" alt="Any version and loader: Fabric, Quilt, Forge, NeoForge"> | <img src="screenshots/character.png" alt="Skins and capes on a 3D figure"> | <img src="screenshots/more.png" alt="Friends, servers, hosting and account"> |
-
-*English | Russian version: [README.ru.md](README.ru.md)*
-
-## Install
-
-<details>
-<summary><b>Android</b>: <code>.apk</code> file</summary>
 
 1. Tap "Download" above, or open [millida.net/launcher](https://millida.net/launcher) on your phone.
 2. Open the downloaded file. The phone will ask about installing from the browser: allow it ("Install unknown apps").
